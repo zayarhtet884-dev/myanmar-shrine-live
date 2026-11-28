@@ -20,7 +20,6 @@
       overflow: hidden;
     }
 
-    /* 9:16 Live Container */
     .stage {
       position: relative;
       width: 100vw;
@@ -32,50 +31,18 @@
       box-shadow: 0 0 40px rgba(245, 158, 11, 0.35);
     }
 
-    /* Custom Uploaded Background */
     #customBg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: none;
       z-index: 1;
     }
 
-    /* Built-in 3D Style Golden Shrine SVG */
-    #defaultShrine {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
-    /* Rotating Light Rays */
-    .rays {
-      transform-origin: 215px 175px;
-      animation: spinRays 45s linear infinite;
-    }
-    @keyframes spinRays {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* Candle Flicker */
-    .flame {
-      transform-origin: center bottom;
-      animation: flicker 1.4s ease-in-out infinite alternate;
-    }
-    @keyframes flicker {
-      0% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
-      100% { transform: scale(1.12) rotate(2deg); opacity: 1; }
-    }
-
-    /* Dynamic Top Gift Banner (Hidden by default) */
     #giftBanner {
       position: absolute;
-      top: 56px;
+      top: 52px;
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
       width: 92%;
@@ -91,7 +58,7 @@
       font-size: 12.5px;
       font-weight: 700;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(250, 204, 21, 0.5);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 15px rgba(250, 204, 21, 0.5);
       opacity: 0;
       pointer-events: none;
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -102,10 +69,9 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Dynamic Comment Pill (Hidden by default) */
     #commentPill {
       position: absolute;
-      top: 112px;
+      top: 108px;
       left: 14px;
       max-width: 78%;
       background: linear-gradient(135deg, rgba(153, 27, 27, 0.94), rgba(120, 53, 15, 0.94));
@@ -136,7 +102,6 @@
       object-fit: cover;
     }
 
-    /* Worshippers Layer */
     #worshippersLayer {
       position: absolute;
       inset: 0;
@@ -150,25 +115,24 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: left 1.1s ease-in-out, top 1.1s ease-in-out, transform 0.6s ease;
+      transition: left 1.1s ease-in-out, top 1.1s ease-in-out;
     }
 
-    /* Nameplate Pill Above Head */
     .name-badge {
       display: flex;
       align-items: center;
-      gap: 4px;
-      background: rgba(38, 16, 4, 0.88);
+      gap: 3px;
+      background: rgba(32, 12, 2, 0.9);
       border: 1px solid #f59e0b;
       border-radius: 999px;
-      padding: 2px 7px 2px 3px;
+      padding: 2px 6px 2px 2px;
       margin-bottom: 2px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.65);
-      max-width: 105px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.75);
+      max-width: 82px;
     }
     .name-badge img, .name-badge .avatar-fallback {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       border: 1px solid #fde047;
       flex-shrink: 0;
@@ -177,7 +141,7 @@
     .avatar-fallback {
       background: linear-gradient(135deg, #f59e0b, #b45309);
       color: #fff;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -185,23 +149,22 @@
     }
     .name-badge span {
       color: #fef3c7;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Gentle Swaying Worship Animation */
     .avatar-body {
       animation: bowGentle 3.2s ease-in-out infinite alternate;
+      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.45));
     }
     @keyframes bowGentle {
       0% { transform: translateY(0px) scaleY(1); }
       100% { transform: translateY(1.5px) scaleY(0.97); }
     }
 
-    /* Offering Floating Lotus when Gifting */
     .offering-lotus {
       position: absolute;
       top: -18px;
@@ -213,18 +176,17 @@
       100% { transform: translateY(-16px) scale(1.2); opacity: 1; }
     }
 
-    /* Discreet Bottom Toggle & Control Drawer */
     #toggleBtn {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      width: 34px;
-      height: 34px;
+      bottom: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: rgba(24, 12, 4, 0.75);
-      border: 1px solid rgba(250, 204, 21, 0.5);
+      background: rgba(24, 12, 4, 0.8);
+      border: 1px solid rgba(250, 204, 21, 0.6);
       color: #fde047;
-      font-size: 16px;
+      font-size: 17px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -237,7 +199,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(20, 10, 4, 0.95);
+      background: rgba(20, 10, 4, 0.96);
       border-top: 1.5px solid #f59e0b;
       padding: 14px;
       z-index: 45;
@@ -246,9 +208,7 @@
       color: #fef3c7;
       font-size: 12px;
     }
-    #controlDrawer.open {
-      transform: translateY(0);
-    }
+    #controlDrawer.open { transform: translateY(0); }
     .drawer-title {
       display: flex;
       justify-content: space-between;
@@ -263,7 +223,7 @@
       gap: 7px;
       margin-bottom: 10px;
     }
-    button.ctrl-btn {
+    button.ctrl-btn, label.ctrl-btn {
       background: linear-gradient(135deg, #b45309, #78350f);
       border: 1px solid #fbbf24;
       color: #fff;
@@ -274,7 +234,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-    button.ctrl-btn:active { transform: scale(0.97); }
     .input-row {
       display: flex;
       gap: 6px;
@@ -292,148 +251,15 @@
   </style>
 </head>
 <body>
-  <div class="stage" id="stage">
-    <!-- Optional Custom Uploaded Shrine Image -->
-    <img id="customBg" alt="Custom Shrine" />
+  <div class="stage">
+    <img id="customBg" src="1795907735553.jpg" alt="3D Shrine" />
 
-    <!-- Default 3D-Shaded Golden Burmese Shrine SVG -->
-    <svg id="defaultShrine" viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-          <stop offset="35%" stop-color="#fde047" stop-opacity="0.9" />
-          <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#78350f" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fef08a" />
-          <stop offset="45%" stop-color="#eab308" />
-          <stop offset="100%" stop-color="#a16207" />
-        </linearGradient>
-        <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#7f1d1d" />
-          <stop offset="25%" stop-color="#dc2626" />
-          <stop offset="50%" stop-color="#facc15" />
-          <stop offset="75%" stop-color="#dc2626" />
-          <stop offset="100%" stop-color="#450a0a" />
-        </linearGradient>
-        <linearGradient id="woodFloor" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#92400e" />
-          <stop offset="30%" stop-color="#b45309" />
-          <stop offset="70%" stop-color="#d97706" />
-          <stop offset="100%" stop-color="#78350f" />
-        </linearGradient>
-        <linearGradient id="floorGloss" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#000" stop-opacity="0.35" />
-          <stop offset="50%" stop-color="#fef08a" stop-opacity="0.28" />
-          <stop offset="100%" stop-color="#000" stop-opacity="0.35" />
-        </linearGradient>
-      </defs>
-
-      <!-- Upper Temple Wall -->
-      <rect width="430" height="445" fill="#5c1d0c" />
-      <circle cx="215" cy="175" r="220" fill="url(#haloGrad)" />
-
-      <!-- Rotating Golden Rays -->
-      <g class="rays" opacity="0.35">
-        <polygon points="215,175 195,-40 235,-40" fill="#fef08a" />
-        <polygon points="215,175 340,-10 375,15" fill="#fef08a" />
-        <polygon points="215,175 440,120 440,160" fill="#fef08a" />
-        <polygon points="215,175 410,310 380,340" fill="#fef08a" />
-        <polygon points="215,175 50,340 20,310" fill="#fef08a" />
-        <polygon points="215,175 -10,160 -10,120" fill="#fef08a" />
-        <polygon points="215,175 55,15 90,-10" fill="#fef08a" />
-      </g>
-
-      <!-- Ornate Golden Arch / Throne Backdrop -->
-      <path d="M95,350 L95,180 Q215,40 335,180 L335,350 Z" fill="#7c2d12" stroke="#facc15" stroke-width="5" />
-      <path d="M115,345 L115,190 Q215,70 315,190 L315,345 Z" fill="#9a3412" stroke="#fde047" stroke-width="2.5" />
-
-      <!-- Golden Buddha Statue -->
-      <g transform="translate(215, 195)">
-        <!-- Ushnisha & Head -->
-        <circle cx="0" cy="-76" r="7" fill="url(#goldBody)" />
-        <ellipse cx="0" cy="-56" rx="18" ry="22" fill="url(#goldBody)" stroke="#854d0e" stroke-width="1" />
-        <!-- Calm Face -->
-        <path d="M-8,-58 Q-5,-55 -2,-58 M2,-58 Q5,-55 8,-58" stroke="#713f12" stroke-width="1.5" fill="none" />
-        <path d="M-5,-47 Q0,-44 5,-47" stroke="#713f12" stroke-width="1.5" fill="none" />
-        <!-- Shoulders & Robe -->
-        <path d="M-42,15 C-44,-22 -24,-34 0,-34 C24,-34 44,-22 42,15 Z" fill="url(#goldBody)" stroke="#854d0e" stroke-width="1.2" />
-        <path d="M-22,-32 Q5,0 -35,15" stroke="#a16207" stroke-width="2" fill="none" />
-        <!-- Crossed Legs -->
-        <ellipse cx="0" cy="22" rx="54" ry="16" fill="url(#goldBody)" stroke="#854d0e" stroke-width="1.5" />
-        <!-- Lotus Pedestal -->
-        <rect x="-68" y="34" width="136" height="22" rx="6" fill="url(#goldBody)" stroke="#713f12" stroke-width="1.5" />
-        <rect x="-82" y="54" width="164" height="26" rx="4" fill="#b45309" stroke="#facc15" stroke-width="2" />
-      </g>
-
-      <!-- Red & Gold Temple Pillars -->
-      <rect x="14" y="0" width="38" height="445" fill="url(#pillarGrad)" />
-      <rect x="378" y="0" width="38" height="445" fill="url(#pillarGrad)" />
-      <!-- Pillar Gold Bands -->
-      <rect x="11" y="95" width="44" height="10" rx="3" fill="#facc15" />
-      <rect x="11" y="260" width="44" height="10" rx="3" fill="#facc15" />
-      <rect x="375" y="95" width="44" height="10" rx="3" fill="#facc15" />
-      <rect x="375" y="260" width="44" height="10" rx="3" fill="#facc15" />
-
-      <!-- Seated Senior Monk with Ceremonial Fan in Front of Buddha -->
-      <g transform="translate(215, 345)">
-        <!-- Dais -->
-        <rect x="-64" y="22" width="128" height="32" rx="6" fill="#991b1b" stroke="#facc15" stroke-width="2.5" />
-        <rect x="-54" y="16" width="108" height="8" rx="3" fill="#facc15" />
-        <!-- Monk Robes -->
-        <path d="M-26,16 C-26,-10 -14,-18 0,-18 C14,-18 26,-10 26,16 Z" fill="#7f1d1d" stroke="#450a0a" stroke-width="1" />
-        <!-- Monk Head -->
-        <circle cx="0" cy="-28" r="12" fill="#e0a986" />
-        <!-- Golden Ceremonial Fan (ယပ်တောင်) -->
-        <ellipse cx="14" cy="-14" rx="13" ry="17" transform="rotate(15 14 -14)" fill="url(#goldBody)" stroke="#fef08a" stroke-width="1.5" />
-        <line x1="10" y1="2" x2="7" y2="18" stroke="#fde047" stroke-width="2.5" />
-      </g>
-
-      <!-- Left & Right Lotus Vases and Glowing Candles -->
-      <g transform="translate(105, 365)">
-        <ellipse cx="0" cy="18" rx="14" ry="18" fill="url(#goldBody)" />
-        <text x="-11" y="-2" font-size="20">🪷</text>
-        <rect x="24" y="4" width="7" height="28" rx="2" fill="#fef9c3" />
-        <ellipse class="flame" cx="27.5" cy="-1" rx="4" ry="7" fill="#fde047" />
-      </g>
-      <g transform="translate(325, 365)">
-        <ellipse cx="0" cy="18" rx="14" ry="18" fill="url(#goldBody)" />
-        <text x="-11" y="-2" font-size="20">🪷</text>
-        <rect x="-31" y="4" width="7" height="28" rx="2" fill="#fef9c3" />
-        <ellipse class="flame" cx="-27.5" cy="-1" rx="4" ry="7" fill="#fde047" />
-      </g>
-
-      <!-- Glossy Amber-Gold Polished Wooden Floor (No Red Carpet) -->
-      <polygon points="0,435 430,435 430,932 0,932" fill="url(#woodFloor)" />
-      <polygon points="0,435 430,435 430,932 0,932" fill="url(#floorGloss)" />
-      <!-- Subtle Perspective Wood Planks -->
-      <g stroke="#451a03" stroke-opacity="0.28" stroke-width="1.2">
-        <line x1="215" y1="435" x2="215" y2="932" />
-        <line x1="160" y1="435" x2="90" y2="932" />
-        <line x1="270" y1="435" x2="340" y2="932" />
-        <line x1="105" y1="435" x2="-20" y2="932" />
-        <line x1="325" y1="435" x2="450" y2="932" />
-        <line x1="0" y1="510" x2="430" y2="510" />
-        <line x1="0" y1="600" x2="430" y2="600" />
-        <line x1="0" y1="705" x2="430" y2="705" />
-        <line x1="0" y1="820" x2="430" y2="820" />
-      </g>
-    </svg>
-
-    <!-- Dynamic Gift Notification Banner (Only appears on Gift) -->
     <div id="giftBanner"></div>
-
-    <!-- Dynamic Comment Pill (Only appears on Comment) -->
     <div id="commentPill"></div>
-
-    <!-- Seated & Walking Worshippers Container -->
     <div id="worshippersLayer"></div>
 
-    <!-- Discreet Settings/Test Toggle Button -->
     <button id="toggleBtn" onclick="toggleDrawer()" title="ထိန်းချုပ်ရန်">⚙️</button>
 
-    <!-- Collapsible Control & Test Drawer -->
     <div id="controlDrawer">
       <div class="drawer-title">
         <span>🙏 Live စမ်းသပ်ရန် & ချိတ်ဆက်ရန်</span>
@@ -447,13 +273,13 @@
       </div>
       <div class="input-row">
         <label class="ctrl-btn" style="flex:1; text-align:center; display:block;">
-          🖼️ နောက်ခံပုံပြောင်းမည်
+          🖼️ ဖုန်းထဲမှ ပုံရွေးထည့်မည်
           <input type="file" accept="image/*" style="display:none;" onchange="uploadCustomBg(event)" />
         </label>
         <button class="ctrl-btn" onclick="resetShrine()">🔄 ပြန်စမည်</button>
       </div>
       <div class="input-row" style="margin-top:8px;">
-        <input id="serverUrlInput" type="text" placeholder="Server URL (နောက်မှထည့်ရန်)" />
+        <input id="serverUrlInput" type="text" placeholder="Server URL" />
         <input id="tiktokUserInput" type="text" placeholder="TikTok Username" />
         <button class="ctrl-btn" onclick="connectLiveServer()">ချိတ်မည်</button>
       </div>
@@ -461,10 +287,8 @@
   </div>
 
   <script>
-    // 1. Smart Burmese & English Gender Detection
     function detectGender(name) {
       const n = (name || '').trim().toLowerCase();
-      // Check male keywords first (important because 'မောင်' starts with 'မ')
       const maleKeywords = ['ဦး', 'ကို', 'မောင်', 'သား', 'ဖိုး', 'ဆရာ', 'ko ', 'ko_', 'mg ', 'mg_', 'u ', 'kyaw', 'aung', 'zaw', 'htet', 'phyo', 'min', 'thura', 'naung', 'lin', 'myo', 'win', 'hein', 'soe', 'ye '];
       for (const kw of maleKeywords) {
         if (n.includes(kw)) return 'male';
@@ -473,20 +297,16 @@
       for (const kw of femaleKeywords) {
         if (n.includes(kw)) return 'female';
       }
-      if (n.startsWith('မ') && !n.startsWith('မောင်') && !n.startsWith('မင်း')) {
-        return 'female';
-      }
-      // Fallback hash so neutral usernames get a balanced mix
+      if (n.startsWith('မ') && !n.startsWith('မောင်') && !n.startsWith('မင်း')) return 'female';
       let hash = 0;
       for (let i = 0; i < n.length; i++) hash += n.charCodeAt(i);
       return hash % 2 === 0 ? 'male' : 'female';
     }
 
-    // 2. Cute 3D-Shaded Back-View Burmese Character SVG Generator
     function getCharacterSVG(gender, scale = 1) {
       if (gender === 'male') {
         return `
-          <svg class="avatar-body" width="${56 * scale}" height="${68 * scale}" viewBox="0 0 64 78">
+          <svg class="avatar-body" width="${54 * scale}" height="${66 * scale}" viewBox="0 0 64 78">
             <defs>
               <linearGradient id="mShirt" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#ffffff"/>
@@ -498,22 +318,18 @@
                 <stop offset="100%" stop-color="#450a0a"/>
               </linearGradient>
             </defs>
-            <!-- Shadow -->
-            <ellipse cx="32" cy="71" rx="22" ry="6" fill="rgba(0,0,0,0.35)"/>
-            <!-- Kneeling Legs / Longyi -->
+            <ellipse cx="32" cy="71" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
             <rect x="13" y="48" width="38" height="22" rx="10" fill="url(#mLongyi)" stroke="#450a0a" stroke-width="1"/>
             <line x1="25" y1="48" x2="25" y2="70" stroke="#fde047" stroke-opacity="0.25" stroke-width="1.5"/>
             <line x1="39" y1="48" x2="39" y2="70" stroke="#fde047" stroke-opacity="0.25" stroke-width="1.5"/>
-            <!-- White Shirt Torso -->
             <path d="M16,50 C16,32 22,27 32,27 C42,27 48,32 48,50 Z" fill="url(#mShirt)" stroke="#94a3b8" stroke-width="1"/>
-            <!-- Head & Short Black Hair (Back View) -->
             <circle cx="32" cy="17" r="12" fill="#1e293b"/>
             <path d="M23,23 Q32,29 41,23" fill="#d99b78"/>
           </svg>
         `;
       } else {
         return `
-          <svg class="avatar-body" width="${56 * scale}" height="${68 * scale}" viewBox="0 0 64 78">
+          <svg class="avatar-body" width="${54 * scale}" height="${66 * scale}" viewBox="0 0 64 78">
             <defs>
               <linearGradient id="fBlouse" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#fbcfe8"/>
@@ -525,14 +341,10 @@
                 <stop offset="100%" stop-color="#500724"/>
               </linearGradient>
             </defs>
-            <!-- Shadow -->
-            <ellipse cx="32" cy="71" rx="21" ry="6" fill="rgba(0,0,0,0.35)"/>
-            <!-- Kneeling Htamein -->
+            <ellipse cx="32" cy="71" rx="21" ry="6" fill="rgba(0,0,0,0.4)"/>
             <rect x="15" y="48" width="34" height="22" rx="10" fill="url(#fLongyi)" stroke="#500724" stroke-width="1"/>
             <line x1="15" y1="56" x2="49" y2="56" stroke="#fbcfe8" stroke-opacity="0.3" stroke-width="1.5"/>
-            <!-- Burmese Blouse -->
             <path d="M18,50 C18,33 23,28 32,28 C41,28 46,33 46,50 Z" fill="url(#fBlouse)" stroke="#be185d" stroke-width="1"/>
-            <!-- Hair Bun (ဆံထုံး) & Head -->
             <circle cx="32" cy="6" r="5.5" fill="#0f172a"/>
             <circle cx="37" cy="8" r="2.2" fill="#fde047"/>
             <circle cx="32" cy="18" r="11.5" fill="#1e293b"/>
@@ -541,20 +353,18 @@
       }
     }
 
-    // 3. Neat Perspective Seat Positions (Left & Right sides, leaving Center Aisle open)
     const seatSlots = [
-      // Front row (smaller scale, higher up)
-      { x: 22, y: 50, scale: 0.78 }, { x: 36, y: 50, scale: 0.78 },
-      { x: 64, y: 50, scale: 0.78 }, { x: 78, y: 50, scale: 0.78 },
-      // Second row
-      { x: 19, y: 60, scale: 0.88 }, { x: 35, y: 60, scale: 0.88 },
-      { x: 65, y: 60, scale: 0.88 }, { x: 81, y: 60, scale: 0.88 },
-      // Third row
-      { x: 17, y: 71, scale: 0.98 }, { x: 34, y: 71, scale: 0.98 },
-      { x: 66, y: 71, scale: 0.98 }, { x: 83, y: 71, scale: 0.98 },
-      // Fourth row (closest, largest)
-      { x: 15, y: 83, scale: 1.08 }, { x: 33, y: 83, scale: 1.08 },
-      { x: 67, y: 83, scale: 1.08 }, { x: 85, y: 83, scale: 1.08 }
+      { x: 16, y: 55, scale: 0.76 }, { x: 37, y: 55, scale: 0.76 },
+      { x: 63, y: 55, scale: 0.76 }, { x: 84, y: 55, scale: 0.76 },
+
+      { x: 15, y: 65, scale: 0.86 }, { x: 36, y: 65, scale: 0.86 },
+      { x: 64, y: 65, scale: 0.86 }, { x: 85, y: 65, scale: 0.86 },
+
+      { x: 14, y: 76, scale: 0.96 }, { x: 35, y: 76, scale: 0.96 },
+      { x: 65, y: 76, scale: 0.96 }, { x: 86, y: 76, scale: 0.96 },
+
+      { x: 13, y: 87, scale: 1.05 }, { x: 34, y: 87, scale: 1.05 },
+      { x: 66, y: 87, scale: 1.05 }, { x: 87, y: 87, scale: 1.05 }
     ];
 
     let activeWorshippers = [];
@@ -567,7 +377,6 @@
 
       const slotIndex = activeWorshippers.length % seatSlots.length;
       if (activeWorshippers.length >= seatSlots.length) {
-        // Replace oldest viewer in that slot
         const old = activeWorshippers[slotIndex];
         if (old && old.el) old.el.remove();
       }
@@ -599,7 +408,6 @@
       return record;
     }
 
-    // Dynamic Comment Popup
     function showComment(username, text, avatarUrl = '') {
       addOrUpdateWorshipper(username, avatarUrl);
       const pill = document.getElementById('commentPill');
@@ -610,18 +418,14 @@
       commentTimer = setTimeout(() => pill.classList.remove('show'), 3500);
     }
 
-    // Dynamic Gift Banner + Center Aisle Offering Animation
     function triggerGift(username, giftName = 'နှင်းဆီပန်း', count = 1, avatarUrl = '') {
       const person = addOrUpdateWorshipper(username, avatarUrl);
-
-      // Show top banner temporarily
       const banner = document.getElementById('giftBanner');
       banner.textContent = `✨ ${username} မှ ${giftName} x${count} ဖြင့် ကုသိုလ်ပြု ကပ်လှူပါသည် 🙏✨`;
       banner.classList.add('show');
       clearTimeout(giftTimer);
       giftTimer = setTimeout(() => banner.classList.remove('show'), 4200);
 
-      // Animate character walking up the center aisle to offer flowers
       const el = person.el;
       const lotus = document.createElement('div');
       lotus.className = 'offering-lotus';
@@ -630,7 +434,7 @@
 
       el.style.zIndex = 25;
       el.style.left = '50%';
-      el.style.top = '47%';
+      el.style.top = '52%';
 
       setTimeout(() => {
         el.style.left = person.slot.x + '%';
@@ -640,7 +444,6 @@
       }, 2800);
     }
 
-    // Control Drawer & Test Helpers
     function toggleDrawer() {
       document.getElementById('controlDrawer').classList.toggle('open');
     }
@@ -662,17 +465,13 @@
     function testComment() {
       const names = ['မဝတ်ရည်', 'ကိုအောင်ကျော်', 'ဒေါ်ခင်မြ', 'မောင်သီဟ'];
       const msgs = ['သာဓု သာဓု သာဓုပါ 🙏', 'ဘုရားဖူးရတာ ကြည်ညိုလိုက်တာ', 'ကျန်းမာချမ်းသာကြပါစေ'];
-      const n = names[Math.floor(Math.random() * names.length)];
-      const m = msgs[Math.floor(Math.random() * msgs.length)];
-      showComment(n, m);
+      showComment(names[Math.floor(Math.random() * names.length)], msgs[Math.floor(Math.random() * msgs.length)]);
     }
 
     function testGift() {
       const names = ['Ye Naung', 'မဝတ်ရည်', 'ကိုအောင်ကျော်', 'Ma_Su_Su'];
       const gifts = ['နှင်းဆီပန်း', 'ကြာပန်း', 'ဆီမီးခွက်'];
-      const n = names[Math.floor(Math.random() * names.length)];
-      const g = gifts[Math.floor(Math.random() * gifts.length)];
-      triggerGift(n, g, 1);
+      triggerGift(names[Math.floor(Math.random() * names.length)], gifts[Math.floor(Math.random() * gifts.length)], 1);
     }
 
     function uploadCustomBg(event) {
@@ -680,10 +479,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
-        const img = document.getElementById('customBg');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        document.getElementById('defaultShrine').style.display = 'none';
+        document.getElementById('customBg').src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
@@ -693,7 +489,6 @@
       activeWorshippers = [];
     }
 
-    // Socket.io Real TikTok Live Listener (Ready for backend connection)
     let socket = null;
     function connectLiveServer() {
       const url = document.getElementById('serverUrlInput').value.trim();
@@ -714,7 +509,6 @@
       socket.on('gift', (d) => triggerGift(d.username, d.giftName, d.count || 1, d.avatar));
     }
 
-    // Load initial sample worshippers so screen looks alive on first open
     ['ဦးလှမောင်', 'မဝတ်ရည်', 'ကိုအောင်ကျော်', 'ဒေါ်ခင်မြ', 'မောင်သီဟ', 'မမသီရိ'].forEach(n => addOrUpdateWorshipper(n));
   </script>
 </body>
