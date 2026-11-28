@@ -178,7 +178,6 @@
       100% { transform: translateY(-16px) scale(1.2); opacity: 1; }
     }
 
-    /* Always visible Gear Button on Mobile */
     #toggleBtn {
       position: absolute;
       bottom: 22px;
@@ -203,7 +202,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(20, 10, 4, 0.96);
+      background: rgba(20, 10, 4, 0.97);
       border-top: 1.5px solid #f59e0b;
       padding: 14px 14px 22px 14px;
       z-index: 55;
@@ -219,13 +218,23 @@
       align-items: center;
       font-weight: 700;
       color: #facc15;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+    #connStatus {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 9px;
+      font-size: 11px;
+      color: #fde68a;
+      text-align: center;
     }
     .btn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 7px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     button.ctrl-btn, label.ctrl-btn {
       background: linear-gradient(135deg, #b45309, #78350f);
@@ -245,10 +254,11 @@
     }
     .input-row input {
       flex: 1;
-      background: rgba(255,255,255,0.1);
+      min-width: 0;
+      background: rgba(255,255,255,0.12);
       border: 1px solid #b45309;
       border-radius: 6px;
-      padding: 6px 8px;
+      padding: 7px 8px;
       color: #fff;
       font-size: 11px;
     }
@@ -269,6 +279,7 @@
         <span>🙏 Live စမ်းသပ်ရန် & ချိတ်ဆက်ရန်</span>
         <span style="cursor:pointer; padding:2px 8px;" onclick="toggleDrawer()">✕ ပိတ်မည်</span>
       </div>
+      <div id="connStatus">🔴 TikTok Live မချိတ်ဆက်ရသေးပါ</div>
       <div class="btn-grid">
         <button class="ctrl-btn" onclick="testJoin('male')">+ ယောကျ်ားလေး ဝင်မည်</button>
         <button class="ctrl-btn" onclick="testJoin('female')">+ မိန်းကလေး ဝင်မည်</button>
@@ -277,14 +288,14 @@
       </div>
       <div class="input-row">
         <label class="ctrl-btn" style="flex:1; text-align:center; display:block;">
-          🖼️ ဖုန်းထဲမှ ပုံရွေးထည့်မည်
+          🖼️ ပုံပြောင်းမည်
           <input type="file" accept="image/*" style="display:none;" onchange="uploadCustomBg(event)" />
         </label>
         <button class="ctrl-btn" onclick="resetShrine()">🔄 ပြန်စမည်</button>
       </div>
       <div class="input-row" style="margin-top:8px;">
         <input id="serverUrlInput" type="text" placeholder="Server URL" />
-        <input id="tiktokUserInput" type="text" placeholder="TikTok Username" />
+        <input id="tiktokUserInput" type="text" placeholder="TikTok ID (@မပါ)" />
         <button class="ctrl-btn" onclick="connectLiveServer()">ချိတ်မည်</button>
       </div>
     </div>
@@ -328,22 +339,17 @@
                 <stop offset="100%" stop-color="#020617"/>
               </radialGradient>
             </defs>
-            <!-- Floor Shadow -->
             <ellipse cx="32" cy="72" rx="22" ry="5.5" fill="rgba(0,0,0,0.45)"/>
-            <!-- Kneeling Checkered Longyi -->
             <rect x="13" y="48" width="38" height="22" rx="10" fill="url(#mLongyi3D)" stroke="#450a0a" stroke-width="1"/>
             <line x1="23" y1="49" x2="23" y2="69" stroke="#fde047" stroke-opacity="0.3" stroke-width="1.2"/>
             <line x1="32" y1="49" x2="32" y2="69" stroke="#fde047" stroke-opacity="0.3" stroke-width="1.2"/>
             <line x1="41" y1="49" x2="41" y2="69" stroke="#fde047" stroke-opacity="0.3" stroke-width="1.2"/>
             <line x1="14" y1="59" x2="50" y2="59" stroke="#fde047" stroke-opacity="0.25" stroke-width="1.2"/>
-            <!-- White Shirt & Collar -->
             <path d="M15,50 C15,32 22,27 32,27 C42,27 49,32 49,50 Z" fill="url(#mShirt3D)" stroke="#64748b" stroke-width="0.8"/>
             <path d="M26,27 Q32,32 38,27" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
-            <!-- Ears & Neck -->
             <circle cx="20" cy="18" r="2.5" fill="#d99b78"/>
             <circle cx="44" cy="18" r="2.5" fill="#d99b78"/>
             <rect x="28" y="23" width="8" height="5" rx="2" fill="#c68663"/>
-            <!-- 3D Shaded Hair -->
             <circle cx="32" cy="16" r="12" fill="url(#hair3D)"/>
           </svg>
         `;
@@ -367,37 +373,27 @@
                 <stop offset="100%" stop-color="#020617"/>
               </radialGradient>
             </defs>
-            <!-- Floor Shadow -->
             <ellipse cx="32" cy="72" rx="21" ry="5.5" fill="rgba(0,0,0,0.45)"/>
-            <!-- Kneeling Htamein -->
             <rect x="15" y="48" width="34" height="22" rx="10" fill="url(#fLongyi3D)" stroke="#500724" stroke-width="1"/>
             <path d="M16,56 Q32,59 48,56" fill="none" stroke="#fbcfe8" stroke-opacity="0.4" stroke-width="1.3"/>
             <path d="M16,62 Q32,65 48,62" fill="none" stroke="#fde047" stroke-opacity="0.35" stroke-width="1.2"/>
-            <!-- Burmese Blouse -->
             <path d="M17,50 C17,33 23,28 32,28 C41,28 47,33 47,50 Z" fill="url(#fBlouse3D)" stroke="#9d174d" stroke-width="0.8"/>
-            <!-- Neck -->
             <rect x="28.5" y="24" width="7" height="5" rx="2" fill="#e0a986"/>
-            <!-- Hair Bun (ဆံထုံး) & Flower Pin -->
             <circle cx="32" cy="6" r="5.5" fill="url(#fHair3D)"/>
             <circle cx="37" cy="8" r="2.5" fill="#fef08a"/>
-            <!-- Head -->
             <circle cx="32" cy="17" r="11.5" fill="url(#fHair3D)"/>
           </svg>
         `;
       }
     }
 
-    // Positioned cleanly on the wooden floor below the monk's dais
     const seatSlots = [
       { x: 15, y: 63, scale: 0.75 }, { x: 36, y: 63, scale: 0.75 },
       { x: 64, y: 63, scale: 0.75 }, { x: 85, y: 63, scale: 0.75 },
-
       { x: 14, y: 72, scale: 0.85 }, { x: 35, y: 72, scale: 0.85 },
       { x: 65, y: 72, scale: 0.85 }, { x: 86, y: 72, scale: 0.85 },
-
       { x: 13, y: 81, scale: 0.94 }, { x: 34, y: 81, scale: 0.94 },
       { x: 66, y: 81, scale: 0.94 }, { x: 87, y: 81, scale: 0.94 },
-
       { x: 12, y: 90, scale: 1.02 }, { x: 33, y: 90, scale: 1.02 },
       { x: 67, y: 90, scale: 1.02 }, { x: 88, y: 90, scale: 1.02 }
     ];
@@ -524,20 +520,55 @@
       activeWorshippers = [];
     }
 
+    // Load saved Server URL & TikTok Username automatically
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUrl = localStorage.getItem('shrine_server_url');
+      const savedUser = localStorage.getItem('shrine_tiktok_user');
+      if (savedUrl) document.getElementById('serverUrlInput').value = savedUrl;
+      if (savedUser) document.getElementById('tiktokUserInput').value = savedUser;
+    });
+
     let socket = null;
     function connectLiveServer() {
       const url = document.getElementById('serverUrlInput').value.trim();
-      const tiktokUser = document.getElementById('tiktokUserInput').value.trim();
+      const tiktokUser = document.getElementById('tiktokUserInput').value.trim().replace(/^@/, '');
+      const statusEl = document.getElementById('connStatus');
+
       if (!url || !tiktokUser) {
         alert('Server URL နှင့် TikTok Username ထည့်ပါ');
         return;
       }
+
+      localStorage.setItem('shrine_server_url', url);
+      localStorage.setItem('shrine_tiktok_user', tiktokUser);
+
+      statusEl.textContent = '🟡 Server ဆီ ချိတ်ဆက်နေပါသည် (ခဏစောင့်ပါ)...';
       if (socket) socket.disconnect();
-      socket = io(url);
+
+      socket = io(url, { transports: ['websocket', 'polling'] });
+
       socket.on('connect', () => {
+        statusEl.textContent = `🟡 TikTok Live (@${tiktokUser}) ဆီ ချိတ်နေပါသည်...`;
         socket.emit('joinRoom', tiktokUser);
-        alert('TikTok Live ချိတ်ဆက်ပြီးပါပြီ!');
       });
+
+      socket.on('connected', (d) => {
+        statusEl.textContent = `🟢 TikTok Live ချိတ်ဆက်ပြီးပါပြီ (@${d.username})`;
+        resetShrine(); // Clear sample avatars so real viewers appear
+        setTimeout(() => {
+          document.getElementById('controlDrawer').classList.remove('open');
+        }, 1200);
+      });
+
+      socket.on('tiktokError', (msg) => {
+        statusEl.textContent = `❌ ${msg}`;
+        alert(msg);
+      });
+
+      socket.on('connect_error', () => {
+        statusEl.textContent = '❌ Server URL မှားနေပါသည် (သို့) Server နိုးနေဆဲဖြစ်သည်';
+      });
+
       socket.on('member', (d) => addOrUpdateWorshipper(d.username, d.avatar));
       socket.on('like', (d) => addOrUpdateWorshipper(d.username, d.avatar));
       socket.on('chat', (d) => showComment(d.username, d.comment, d.avatar));
