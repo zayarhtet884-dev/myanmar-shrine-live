@@ -17,6 +17,7 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
+      min-height: 100dvh;
       overflow: hidden;
     }
 
@@ -25,9 +26,10 @@
       width: 100vw;
       max-width: 430px;
       height: 100vh;
+      height: 100dvh;
       max-height: 932px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 22%, #fff3a1 0%, #f59e0b 28%, #9a3412 65%, #451a03 100%);
+      background: #451a03;
       box-shadow: 0 0 40px rgba(245, 158, 11, 0.35);
     }
 
@@ -42,7 +44,7 @@
 
     #giftBanner {
       position: absolute;
-      top: 52px;
+      top: 48px;
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
       width: 92%;
@@ -71,7 +73,7 @@
 
     #commentPill {
       position: absolute;
-      top: 108px;
+      top: 104px;
       left: 14px;
       max-width: 78%;
       background: linear-gradient(135deg, rgba(153, 27, 27, 0.94), rgba(120, 53, 15, 0.94));
@@ -122,17 +124,17 @@
       display: flex;
       align-items: center;
       gap: 3px;
-      background: rgba(32, 12, 2, 0.9);
+      background: rgba(32, 12, 2, 0.92);
       border: 1px solid #f59e0b;
       border-radius: 999px;
       padding: 2px 6px 2px 2px;
-      margin-bottom: 2px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.75);
-      max-width: 82px;
+      margin-bottom: 1px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      max-width: 78px;
     }
     .name-badge img, .name-badge .avatar-fallback {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       border: 1px solid #fde047;
       flex-shrink: 0;
@@ -141,7 +143,7 @@
     .avatar-fallback {
       background: linear-gradient(135deg, #f59e0b, #b45309);
       color: #fff;
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -149,7 +151,7 @@
     }
     .name-badge span {
       color: #fef3c7;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -158,7 +160,7 @@
 
     .avatar-body {
       animation: bowGentle 3.2s ease-in-out infinite alternate;
-      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.45));
+      filter: drop-shadow(0 5px 6px rgba(0,0,0,0.55));
     }
     @keyframes bowGentle {
       0% { transform: translateY(0px) scaleY(1); }
@@ -176,20 +178,22 @@
       100% { transform: translateY(-16px) scale(1.2); opacity: 1; }
     }
 
+    /* Always visible Gear Button on Mobile */
     #toggleBtn {
       position: absolute;
-      bottom: 14px;
-      right: 14px;
-      width: 36px;
-      height: 36px;
+      bottom: 22px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: rgba(24, 12, 4, 0.8);
-      border: 1px solid rgba(250, 204, 21, 0.6);
+      background: rgba(24, 12, 4, 0.88);
+      border: 1.5px solid #fde047;
       color: #fde047;
-      font-size: 17px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
       cursor: pointer;
       z-index: 50;
     }
@@ -201,8 +205,8 @@
       right: 0;
       background: rgba(20, 10, 4, 0.96);
       border-top: 1.5px solid #f59e0b;
-      padding: 14px;
-      z-index: 45;
+      padding: 14px 14px 22px 14px;
+      z-index: 55;
       transform: translateY(100%);
       transition: transform 0.3s ease;
       color: #fef3c7;
@@ -227,7 +231,7 @@
       background: linear-gradient(135deg, #b45309, #78350f);
       border: 1px solid #fbbf24;
       color: #fff;
-      padding: 7px 8px;
+      padding: 8px;
       border-radius: 8px;
       font-family: inherit;
       font-size: 11.5px;
@@ -263,7 +267,7 @@
     <div id="controlDrawer">
       <div class="drawer-title">
         <span>🙏 Live စမ်းသပ်ရန် & ချိတ်ဆက်ရန်</span>
-        <span style="cursor:pointer; padding:2px 6px;" onclick="toggleDrawer()">✕ ပိတ်မည်</span>
+        <span style="cursor:pointer; padding:2px 8px;" onclick="toggleDrawer()">✕ ပိတ်မည်</span>
       </div>
       <div class="btn-grid">
         <button class="ctrl-btn" onclick="testJoin('male')">+ ယောကျ်ားလေး ဝင်မည်</button>
@@ -306,65 +310,96 @@
     function getCharacterSVG(gender, scale = 1) {
       if (gender === 'male') {
         return `
-          <svg class="avatar-body" width="${54 * scale}" height="${66 * scale}" viewBox="0 0 64 78">
+          <svg class="avatar-body" width="${52 * scale}" height="${64 * scale}" viewBox="0 0 64 78">
             <defs>
-              <linearGradient id="mShirt" x1="0" y1="0" x2="1" y2="1">
+              <radialGradient id="mShirt3D" cx="35%" cy="30%" r="70%">
                 <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#cbd5e1"/>
+                <stop offset="65%" stop-color="#e2e8f0"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+              </radialGradient>
+              <linearGradient id="mLongyi3D" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#991b1b"/>
+                <stop offset="50%" stop-color="#7f1d1d"/>
+                <stop offset="100%" stop-color="#3b0764"/>
               </linearGradient>
-              <linearGradient id="mLongyi" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#7f1d1d"/>
-                <stop offset="50%" stop-color="#b91c1c"/>
-                <stop offset="100%" stop-color="#450a0a"/>
-              </linearGradient>
+              <radialGradient id="hair3D" cx="35%" cy="25%" r="70%">
+                <stop offset="0%" stop-color="#475569"/>
+                <stop offset="55%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#020617"/>
+              </radialGradient>
             </defs>
-            <ellipse cx="32" cy="71" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
-            <rect x="13" y="48" width="38" height="22" rx="10" fill="url(#mLongyi)" stroke="#450a0a" stroke-width="1"/>
-            <line x1="25" y1="48" x2="25" y2="70" stroke="#fde047" stroke-opacity="0.25" stroke-width="1.5"/>
-            <line x1="39" y1="48" x2="39" y2="70" stroke="#fde047" stroke-opacity="0.25" stroke-width="1.5"/>
-            <path d="M16,50 C16,32 22,27 32,27 C42,27 48,32 48,50 Z" fill="url(#mShirt)" stroke="#94a3b8" stroke-width="1"/>
-            <circle cx="32" cy="17" r="12" fill="#1e293b"/>
-            <path d="M23,23 Q32,29 41,23" fill="#d99b78"/>
+            <!-- Floor Shadow -->
+            <ellipse cx="32" cy="72" rx="22" ry="5.5" fill="rgba(0,0,0,0.45)"/>
+            <!-- Kneeling Checkered Longyi -->
+            <rect x="13" y="48" width="38" height="22" rx="10" fill="url(#mLongyi3D)" stroke="#450a0a" stroke-width="1"/>
+            <line x1="23" y1="49" x2="23" y2="69" stroke="#fde047" stroke-opacity="0.3" stroke-width="1.2"/>
+            <line x1="32" y1="49" x2="32" y2="69" stroke="#fde047" stroke-opacity="0.3" stroke-width="1.2"/>
+            <line x1="41" y1="49" x2="41" y2="69" stroke="#fde047" stroke-opacity="0.3" stroke-width="1.2"/>
+            <line x1="14" y1="59" x2="50" y2="59" stroke="#fde047" stroke-opacity="0.25" stroke-width="1.2"/>
+            <!-- White Shirt & Collar -->
+            <path d="M15,50 C15,32 22,27 32,27 C42,27 49,32 49,50 Z" fill="url(#mShirt3D)" stroke="#64748b" stroke-width="0.8"/>
+            <path d="M26,27 Q32,32 38,27" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+            <!-- Ears & Neck -->
+            <circle cx="20" cy="18" r="2.5" fill="#d99b78"/>
+            <circle cx="44" cy="18" r="2.5" fill="#d99b78"/>
+            <rect x="28" y="23" width="8" height="5" rx="2" fill="#c68663"/>
+            <!-- 3D Shaded Hair -->
+            <circle cx="32" cy="16" r="12" fill="url(#hair3D)"/>
           </svg>
         `;
       } else {
         return `
-          <svg class="avatar-body" width="${54 * scale}" height="${66 * scale}" viewBox="0 0 64 78">
+          <svg class="avatar-body" width="${52 * scale}" height="${64 * scale}" viewBox="0 0 64 78">
             <defs>
-              <linearGradient id="fBlouse" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fbcfe8"/>
-                <stop offset="100%" stop-color="#db2777"/>
+              <radialGradient id="fBlouse3D" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fce7f3"/>
+                <stop offset="60%" stop-color="#f472b6"/>
+                <stop offset="100%" stop-color="#be185d"/>
+              </radialGradient>
+              <linearGradient id="fLongyi3D" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#be185d"/>
+                <stop offset="50%" stop-color="#831843"/>
+                <stop offset="100%" stop-color="#4c0519"/>
               </linearGradient>
-              <linearGradient id="fLongyi" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#831843"/>
-                <stop offset="50%" stop-color="#be185d"/>
-                <stop offset="100%" stop-color="#500724"/>
-              </linearGradient>
+              <radialGradient id="fHair3D" cx="35%" cy="25%" r="70%">
+                <stop offset="0%" stop-color="#334155"/>
+                <stop offset="60%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#020617"/>
+              </radialGradient>
             </defs>
-            <ellipse cx="32" cy="71" rx="21" ry="6" fill="rgba(0,0,0,0.4)"/>
-            <rect x="15" y="48" width="34" height="22" rx="10" fill="url(#fLongyi)" stroke="#500724" stroke-width="1"/>
-            <line x1="15" y1="56" x2="49" y2="56" stroke="#fbcfe8" stroke-opacity="0.3" stroke-width="1.5"/>
-            <path d="M18,50 C18,33 23,28 32,28 C41,28 46,33 46,50 Z" fill="url(#fBlouse)" stroke="#be185d" stroke-width="1"/>
-            <circle cx="32" cy="6" r="5.5" fill="#0f172a"/>
-            <circle cx="37" cy="8" r="2.2" fill="#fde047"/>
-            <circle cx="32" cy="18" r="11.5" fill="#1e293b"/>
+            <!-- Floor Shadow -->
+            <ellipse cx="32" cy="72" rx="21" ry="5.5" fill="rgba(0,0,0,0.45)"/>
+            <!-- Kneeling Htamein -->
+            <rect x="15" y="48" width="34" height="22" rx="10" fill="url(#fLongyi3D)" stroke="#500724" stroke-width="1"/>
+            <path d="M16,56 Q32,59 48,56" fill="none" stroke="#fbcfe8" stroke-opacity="0.4" stroke-width="1.3"/>
+            <path d="M16,62 Q32,65 48,62" fill="none" stroke="#fde047" stroke-opacity="0.35" stroke-width="1.2"/>
+            <!-- Burmese Blouse -->
+            <path d="M17,50 C17,33 23,28 32,28 C41,28 47,33 47,50 Z" fill="url(#fBlouse3D)" stroke="#9d174d" stroke-width="0.8"/>
+            <!-- Neck -->
+            <rect x="28.5" y="24" width="7" height="5" rx="2" fill="#e0a986"/>
+            <!-- Hair Bun (ဆံထုံး) & Flower Pin -->
+            <circle cx="32" cy="6" r="5.5" fill="url(#fHair3D)"/>
+            <circle cx="37" cy="8" r="2.5" fill="#fef08a"/>
+            <!-- Head -->
+            <circle cx="32" cy="17" r="11.5" fill="url(#fHair3D)"/>
           </svg>
         `;
       }
     }
 
+    // Positioned cleanly on the wooden floor below the monk's dais
     const seatSlots = [
-      { x: 16, y: 55, scale: 0.76 }, { x: 37, y: 55, scale: 0.76 },
-      { x: 63, y: 55, scale: 0.76 }, { x: 84, y: 55, scale: 0.76 },
+      { x: 15, y: 63, scale: 0.75 }, { x: 36, y: 63, scale: 0.75 },
+      { x: 64, y: 63, scale: 0.75 }, { x: 85, y: 63, scale: 0.75 },
 
-      { x: 15, y: 65, scale: 0.86 }, { x: 36, y: 65, scale: 0.86 },
-      { x: 64, y: 65, scale: 0.86 }, { x: 85, y: 65, scale: 0.86 },
+      { x: 14, y: 72, scale: 0.85 }, { x: 35, y: 72, scale: 0.85 },
+      { x: 65, y: 72, scale: 0.85 }, { x: 86, y: 72, scale: 0.85 },
 
-      { x: 14, y: 76, scale: 0.96 }, { x: 35, y: 76, scale: 0.96 },
-      { x: 65, y: 76, scale: 0.96 }, { x: 86, y: 76, scale: 0.96 },
+      { x: 13, y: 81, scale: 0.94 }, { x: 34, y: 81, scale: 0.94 },
+      { x: 66, y: 81, scale: 0.94 }, { x: 87, y: 81, scale: 0.94 },
 
-      { x: 13, y: 87, scale: 1.05 }, { x: 34, y: 87, scale: 1.05 },
-      { x: 66, y: 87, scale: 1.05 }, { x: 87, y: 87, scale: 1.05 }
+      { x: 12, y: 90, scale: 1.02 }, { x: 33, y: 90, scale: 1.02 },
+      { x: 67, y: 90, scale: 1.02 }, { x: 88, y: 90, scale: 1.02 }
     ];
 
     let activeWorshippers = [];
@@ -434,7 +469,7 @@
 
       el.style.zIndex = 25;
       el.style.left = '50%';
-      el.style.top = '52%';
+      el.style.top = '60%';
 
       setTimeout(() => {
         el.style.left = person.slot.x + '%';
