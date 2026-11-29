@@ -279,7 +279,8 @@
       <div id="connStatus">🔴 TikTok Live မချိတ်ဆက်ရသေးပါ</div>
       <div class="input-col">
         <input id="serverUrlInput" type="text" placeholder="Render Server URL ထည့်ပါ" />
-        <input id="tiktokUserInput" type="text" placeholder="TikTok ID ထည့်ပါ (ဥပမာ zayar.htet.25)" />
+        <input id="apiKeyInput" type="text" placeholder="EulerStream API Key ဒီမှာ Paste ချပါ" />
+        <input id="tiktokUserInput" type="text" placeholder="TikTok ID ထည့်ပါ" />
       </div>
       <div class="action-row">
         <button class="ctrl-btn" onclick="connectLiveServer()">🔗 Live ချိတ်မည်</button>
@@ -476,15 +477,18 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const savedUrl = localStorage.getItem('shrine_server_url');
-      const savedUser = localStorage.getItem('shrine_tiktok_user');
-      if (savedUrl) document.getElementById('serverUrlInput').value = savedUrl;
-      if (savedUser) document.getElementById('tiktokUserInput').value = savedUser;
+      const savedUrl = localStorage.getItem('shrine_server_url') || 'https://tiktok-live-server-1wo2.onrender.com';
+      const savedKey = localStorage.getItem('shrine_euler_key') || '';
+      const savedUser = localStorage.getItem('shrine_tiktok_user') || 'zayar.htet.25';
+      document.getElementById('serverUrlInput').value = savedUrl;
+      document.getElementById('apiKeyInput').value = savedKey;
+      document.getElementById('tiktokUserInput').value = savedUser;
     });
 
     let socket = null;
     function connectLiveServer() {
       const url = document.getElementById('serverUrlInput').value.trim();
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
       const tiktokUser = document.getElementById('tiktokUserInput').value.trim().replace(/^@/, '').toLowerCase();
       const statusEl = document.getElementById('connStatus');
 
@@ -494,6 +498,7 @@
       }
 
       localStorage.setItem('shrine_server_url', url);
+      localStorage.setItem('shrine_euler_key', apiKey);
       localStorage.setItem('shrine_tiktok_user', tiktokUser);
 
       statusEl.textContent = '🟡 Server ဆီ ချိတ်ဆက်နေပါသည် (ခဏစောင့်ပါ)...';
@@ -503,7 +508,7 @@
 
       socket.on('connect', () => {
         statusEl.textContent = `🟡 TikTok Live (@${tiktokUser}) ဆီ ချိတ်နေပါသည်...`;
-        socket.emit('joinRoom', tiktokUser);
+        socket.emit('joinRoom', { username: tiktokUser, apiKey });
       });
 
       socket.on('connected', (d) => {
