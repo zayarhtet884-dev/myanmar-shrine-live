@@ -30,7 +30,6 @@
       max-height: 932px;
       overflow: hidden;
       background: #451a03;
-      box-shadow: 0 0 40px rgba(245, 158, 11, 0.35);
     }
 
     #customBg {
@@ -60,10 +59,10 @@
       font-size: 12.5px;
       font-weight: 700;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 15px rgba(250, 204, 21, 0.5);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.35s ease;
       z-index: 30;
     }
     #giftBanner.show {
@@ -75,7 +74,7 @@
       position: absolute;
       top: 104px;
       left: 14px;
-      max-width: 78%;
+      max-width: 80%;
       background: linear-gradient(135deg, rgba(153, 27, 27, 0.94), rgba(120, 53, 15, 0.94));
       border: 1.2px solid #facc15;
       border-radius: 999px;
@@ -130,7 +129,7 @@
       padding: 2px 6px 2px 2px;
       margin-bottom: 1px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.8);
-      max-width: 78px;
+      max-width: 82px;
     }
     .name-badge img, .name-badge .avatar-fallback {
       width: 14px;
@@ -182,17 +181,16 @@
       position: absolute;
       bottom: 22px;
       right: 16px;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: rgba(24, 12, 4, 0.88);
-      border: 1.5px solid #fde047;
+      background: rgba(24, 12, 4, 0.75);
+      border: 1px solid rgba(253, 224, 71, 0.6);
       color: #fde047;
-      font-size: 18px;
+      font-size: 17px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
       cursor: pointer;
       z-index: 50;
     }
@@ -204,7 +202,7 @@
       right: 0;
       background: rgba(20, 10, 4, 0.97);
       border-top: 1.5px solid #f59e0b;
-      padding: 14px 14px 22px 14px;
+      padding: 14px 14px 24px 14px;
       z-index: 55;
       transform: translateY(100%);
       transition: transform 0.3s ease;
@@ -224,43 +222,42 @@
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 6px;
-      padding: 6px 8px;
-      margin-bottom: 9px;
+      padding: 7px 8px;
+      margin-bottom: 10px;
       font-size: 11px;
       color: #fde68a;
       text-align: center;
     }
-    .btn-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 8px;
+    .input-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    button.ctrl-btn, label.ctrl-btn {
+    .input-col input {
+      width: 100%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid #b45309;
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: #fff;
+      font-size: 12px;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    button.ctrl-btn {
+      flex: 1;
       background: linear-gradient(135deg, #b45309, #78350f);
       border: 1px solid #fbbf24;
       color: #fff;
-      padding: 8px;
+      padding: 9px;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-    }
-    .input-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .input-row input {
-      flex: 1;
-      min-width: 0;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid #b45309;
-      border-radius: 6px;
-      padding: 7px 8px;
-      color: #fff;
-      font-size: 11px;
     }
   </style>
 </head>
@@ -272,31 +269,21 @@
     <div id="commentPill"></div>
     <div id="worshippersLayer"></div>
 
-    <button id="toggleBtn" onclick="toggleDrawer()" title="ထိန်းချုပ်ရန်">⚙️</button>
+    <button id="toggleBtn" onclick="toggleDrawer()" title="ချိတ်ဆက်ရန်">⚙️</button>
 
     <div id="controlDrawer">
       <div class="drawer-title">
-        <span>🙏 Live စမ်းသပ်ရန် & ချိတ်ဆက်ရန်</span>
+        <span>🙏 TikTok Live ချိတ်ဆက်ရန်</span>
         <span style="cursor:pointer; padding:2px 8px;" onclick="toggleDrawer()">✕ ပိတ်မည်</span>
       </div>
       <div id="connStatus">🔴 TikTok Live မချိတ်ဆက်ရသေးပါ</div>
-      <div class="btn-grid">
-        <button class="ctrl-btn" onclick="testJoin('male')">+ ယောကျ်ားလေး ဝင်မည်</button>
-        <button class="ctrl-btn" onclick="testJoin('female')">+ မိန်းကလေး ဝင်မည်</button>
-        <button class="ctrl-btn" onclick="testComment()">💬 Comment စမ်းမည်</button>
-        <button class="ctrl-btn" onclick="testGift()">🎁 Gift ပို့စမ်းမည်</button>
+      <div class="input-col">
+        <input id="serverUrlInput" type="text" placeholder="Render Server URL ထည့်ပါ" />
+        <input id="tiktokUserInput" type="text" placeholder="TikTok ID ထည့်ပါ (ဥပမာ zayar.htet.25)" />
       </div>
-      <div class="input-row">
-        <label class="ctrl-btn" style="flex:1; text-align:center; display:block;">
-          🖼️ ပုံပြောင်းမည်
-          <input type="file" accept="image/*" style="display:none;" onchange="uploadCustomBg(event)" />
-        </label>
-        <button class="ctrl-btn" onclick="resetShrine()">🔄 ပြန်စမည်</button>
-      </div>
-      <div class="input-row" style="margin-top:8px;">
-        <input id="serverUrlInput" type="text" placeholder="Server URL" />
-        <input id="tiktokUserInput" type="text" placeholder="TikTok ID (@မပါ)" />
-        <button class="ctrl-btn" onclick="connectLiveServer()">ချိတ်မည်</button>
+      <div class="action-row">
+        <button class="ctrl-btn" onclick="connectLiveServer()">🔗 Live ချိတ်မည်</button>
+        <button class="ctrl-btn" style="flex:0.55; background:#451a03;" onclick="resetShrine()">ရှင်းမည်</button>
       </div>
     </div>
   </div>
@@ -304,11 +291,11 @@
   <script>
     function detectGender(name) {
       const n = (name || '').trim().toLowerCase();
-      const maleKeywords = ['ဦး', 'ကို', 'မောင်', 'သား', 'ဖိုး', 'ဆရာ', 'ko ', 'ko_', 'mg ', 'mg_', 'u ', 'kyaw', 'aung', 'zaw', 'htet', 'phyo', 'min', 'thura', 'naung', 'lin', 'myo', 'win', 'hein', 'soe', 'ye '];
+      const maleKeywords = ['ဦး', 'ကို', 'မောင်', 'သား', 'ဖိုး', 'ဆရာ', 'ko ', 'ko_', 'ko.', 'mg ', 'mg_', 'mg.', 'u ', 'kyaw', 'aung', 'zaw', 'htet', 'phyo', 'min', 'thura', 'naung', 'lin', 'myo', 'win', 'hein', 'soe', 'ye ', 'zayar'];
       for (const kw of maleKeywords) {
         if (n.includes(kw)) return 'male';
       }
-      const femaleKeywords = ['ဒေါ်', 'မမ', 'ညီမ', 'သမီး', 'နန်း', 'နော်', 'မိ', 'ma ', 'ma_', 'daw', 'su', 'hnin', 'aye', 'khin', 'thiri', 'phyu', 'may', 'ei', 'moe', 'wai', 'zin', 'nandar', 'yamin', 'myat'];
+      const femaleKeywords = ['ဒေါ်', 'မမ', 'ညီမ', 'သမီး', 'နန်း', 'နော်', 'မိ', 'ma ', 'ma_', 'ma.', 'daw', 'su', 'hnin', 'aye', 'khin', 'thiri', 'phyu', 'may', 'ei', 'moe', 'wai', 'zin', 'nandar', 'yamin', 'myat'];
       for (const kw of femaleKeywords) {
         if (n.includes(kw)) return 'female';
       }
@@ -403,7 +390,8 @@
     let commentTimer = null;
 
     function addOrUpdateWorshipper(username, avatarUrl = '') {
-      const existing = activeWorshippers.find(w => w.username === username);
+      if (!username) return null;
+      const existing = activeWorshippers.find(w => w && w.username === username);
       if (existing) return existing;
 
       const slotIndex = activeWorshippers.length % seatSlots.length;
@@ -420,7 +408,7 @@
       el.style.top = slot.y + '%';
       el.style.zIndex = Math.round(slot.y);
 
-      const initial = (username || '?').charAt(0).toUpperCase();
+      const initial = username.charAt(0).toUpperCase();
       const avatarHtml = avatarUrl
         ? `<img src="${avatarUrl}" alt="" />`
         : `<div class="avatar-fallback">${initial}</div>`;
@@ -440,19 +428,22 @@
     }
 
     function showComment(username, text, avatarUrl = '') {
+      if (!text) return;
       addOrUpdateWorshipper(username, avatarUrl);
       const pill = document.getElementById('commentPill');
       const imgHtml = avatarUrl ? `<img src="${avatarUrl}" />` : `<span>🙏</span>`;
       pill.innerHTML = `${imgHtml}<div><strong style="color:#fde047;">${username}:</strong> ${text}</div>`;
       pill.classList.add('show');
       clearTimeout(commentTimer);
-      commentTimer = setTimeout(() => pill.classList.remove('show'), 3500);
+      commentTimer = setTimeout(() => pill.classList.remove('show'), 4000);
     }
 
-    function triggerGift(username, giftName = 'နှင်းဆီပန်း', count = 1, avatarUrl = '') {
+    function triggerGift(username, giftName = 'လက်ဆောင်', count = 1, avatarUrl = '') {
       const person = addOrUpdateWorshipper(username, avatarUrl);
+      if (!person) return;
+
       const banner = document.getElementById('giftBanner');
-      banner.textContent = `✨ ${username} မှ ${giftName} x${count} ဖြင့် ကုသိုလ်ပြု ကပ်လှူပါသည် 🙏✨`;
+      banner.textContent = `✨ ${username} မှ ${giftName} x${count} ဖြင့် ကပ်လှူပါသည် 🙏✨`;
       banner.classList.add('show');
       clearTimeout(giftTimer);
       giftTimer = setTimeout(() => banner.classList.remove('show'), 4200);
@@ -472,47 +463,11 @@
         el.style.top = person.slot.y + '%';
         el.style.zIndex = Math.round(person.slot.y);
         if (lotus.parentNode) lotus.remove();
-      }, 2800);
+      }, 3000);
     }
 
     function toggleDrawer() {
       document.getElementById('controlDrawer').classList.toggle('open');
-    }
-
-    const sampleMales = ['ကိုအောင်ကျော်', 'ဦးလှမောင်', 'မောင်သီဟ', 'Ko_Zaw', 'U_Ba_Hla', 'ကိုထက်နိုင်'];
-    const sampleFemales = ['မဝတ်ရည်', 'ဒေါ်ခင်မြ', 'မမသီရိ', 'Ma_Su_Su', 'မေသဇင်', 'မဖြူစင်'];
-    let mIdx = 0, fIdx = 0;
-
-    function testJoin(type) {
-      if (type === 'male') {
-        addOrUpdateWorshipper(sampleMales[mIdx % sampleMales.length]);
-        mIdx++;
-      } else {
-        addOrUpdateWorshipper(sampleFemales[fIdx % sampleFemales.length]);
-        fIdx++;
-      }
-    }
-
-    function testComment() {
-      const names = ['မဝတ်ရည်', 'ကိုအောင်ကျော်', 'ဒေါ်ခင်မြ', 'မောင်သီဟ'];
-      const msgs = ['သာဓု သာဓု သာဓုပါ 🙏', 'ဘုရားဖူးရတာ ကြည်ညိုလိုက်တာ', 'ကျန်းမာချမ်းသာကြပါစေ'];
-      showComment(names[Math.floor(Math.random() * names.length)], msgs[Math.floor(Math.random() * msgs.length)]);
-    }
-
-    function testGift() {
-      const names = ['Ye Naung', 'မဝတ်ရည်', 'ကိုအောင်ကျော်', 'Ma_Su_Su'];
-      const gifts = ['နှင်းဆီပန်း', 'ကြာပန်း', 'ဆီမီးခွက်'];
-      triggerGift(names[Math.floor(Math.random() * names.length)], gifts[Math.floor(Math.random() * gifts.length)], 1);
-    }
-
-    function uploadCustomBg(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        document.getElementById('customBg').src = e.target.result;
-      };
-      reader.readAsDataURL(file);
     }
 
     function resetShrine() {
@@ -520,7 +475,6 @@
       activeWorshippers = [];
     }
 
-    // Load saved Server URL & TikTok Username automatically
     window.addEventListener('DOMContentLoaded', () => {
       const savedUrl = localStorage.getItem('shrine_server_url');
       const savedUser = localStorage.getItem('shrine_tiktok_user');
@@ -531,11 +485,11 @@
     let socket = null;
     function connectLiveServer() {
       const url = document.getElementById('serverUrlInput').value.trim();
-      const tiktokUser = document.getElementById('tiktokUserInput').value.trim().replace(/^@/, '');
+      const tiktokUser = document.getElementById('tiktokUserInput').value.trim().replace(/^@/, '').toLowerCase();
       const statusEl = document.getElementById('connStatus');
 
       if (!url || !tiktokUser) {
-        alert('Server URL နှင့် TikTok Username ထည့်ပါ');
+        alert('Server URL နှင့် TikTok ID ထည့်ပါ');
         return;
       }
 
@@ -554,10 +508,9 @@
 
       socket.on('connected', (d) => {
         statusEl.textContent = `🟢 TikTok Live ချိတ်ဆက်ပြီးပါပြီ (@${d.username})`;
-        resetShrine(); // Clear sample avatars so real viewers appear
         setTimeout(() => {
           document.getElementById('controlDrawer').classList.remove('open');
-        }, 1200);
+        }, 1000);
       });
 
       socket.on('tiktokError', (msg) => {
@@ -566,7 +519,7 @@
       });
 
       socket.on('connect_error', () => {
-        statusEl.textContent = '❌ Server URL မှားနေပါသည် (သို့) Server နိုးနေဆဲဖြစ်သည်';
+        statusEl.textContent = '❌ Server ချိတ်ဆက်မရပါ (စက္ကန့် ၅၀ စောင့်ပြီး ထပ်နှိပ်ပါ)';
       });
 
       socket.on('member', (d) => addOrUpdateWorshipper(d.username, d.avatar));
@@ -574,8 +527,6 @@
       socket.on('chat', (d) => showComment(d.username, d.comment, d.avatar));
       socket.on('gift', (d) => triggerGift(d.username, d.giftName, d.count || 1, d.avatar));
     }
-
-    ['ဦးလှမောင်', 'မဝတ်ရည်', 'ကိုအောင်ကျော်', 'ဒေါ်ခင်မြ', 'မောင်သီဟ', 'မမသီရိ'].forEach(n => addOrUpdateWorshipper(n));
   </script>
 </body>
 </html>
